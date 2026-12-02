@@ -718,7 +718,7 @@ small {
 .eye,.pvh button{height:auto!important;min-height:0}
 input[type=checkbox],input[type=radio]{height:auto;width:auto;padding:0}
 </style>
-<style id="halkk">
+<style id="halkk">.shp{padding:10px 12px;border:2px dashed #22c55e;border-radius:12px;margin:8px 0;background:rgba(34,197,94,.08)}.shp select{min-width:240px;max-width:100%}
 /* HALKK look: same tokens as the HALKK project (green #22c55e, soft cards, pill tabs, Cairo) */
 :root{--bg:#f6f8fc;--c:#ffffff;--t:#0f172a;--b:rgba(148,163,184,.38);--mut:#475569;--tc:#16a34a;--p:#16a34a;--g:#22c55e;--hv:rgba(34,197,94,.10);--hk-card:0 2px 10px rgba(15,23,42,.05);--hk-pop:0 18px 45px rgba(15,23,42,.14);--hk-grad:linear-gradient(135deg,#22c55e,#16a34a);--hk-glow:0 8px 18px rgba(22,163,74,.22)}
 @media(prefers-color-scheme:dark){:root{--bg:#020617;--c:#0f172a;--t:#f8fafc;--b:rgba(148,163,184,.24);--mut:#94a3b8;--tc:#22c55e;--p:#22c55e;--g:#22c55e;--hv:rgba(34,197,94,.14);--hk-card:0 4px 20px rgba(0,0,0,.30);--hk-pop:0 18px 48px rgba(0,0,0,.5)}}
@@ -905,14 +905,14 @@ function build(D,map,snd,T,sc){T=T||RW;sc=sc==null?-1:sc;const g=(r,f)=>{for(con
   {const ra=num(g(r,'amt'));if(x.m!==''&&!isNaN(ra)&&ra!==x.m){const t='المبلغ الأصلي '+ra+' اتقرّب لـ '+x.m;x.nn=x.nn?x.nn+' | '+t:t}}
   if(!x.a&&!x.n)return;
   T.push(x);n++});return[n,dup]}
-function readWb(buf,name){const wb=XLSX.read(buf,{type:'array',cellDates:true});let best=null;
- wb.SheetNames.forEach(sn=>{const M=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,raw:true,defval:''});const k=M.filter(r=>r.some(c=>c!=='')).length;if(!best||k>best.k)best={k,M,sn}});
- return best}
+function readWb(buf,name){const wb=XLSX.read(buf,{type:'array',cellDates:true});let best=null;const all=[];
+ wb.SheetNames.forEach(sn=>{const M=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,raw:true,defval:''});const k=M.filter(r=>r.some(c=>c!=='')).length;all.push({sn,M,k});if(!best||k>best.k)best={k,M,sn}});
+ if(best)best.all=all;return best}
 const autoOf=(m,n)=>!!(m&&!m.gone&&(m.snds?m.snds[n]===true:m.auto===true));
 async function openF(fs){fs=Array.from(fs);await toDay();for(const f of fs){try{const ab=await f.arrayBuffer();const b=readWb(ab,f.name);if(!b||b.k<2){alert('الملف فاضي: '+f.name);continue}
   let d=detect(b.M);const sig=(d.h>=0?d.hd.join('|'):'n'+(d.D[0]||[]).length)+'#'+b.sn,snd=f.name.replace(/\.[^.]+$/,'').replace(/_+/g,' ').trim(),sv=await db('get','m2:'+sig).catch(()=>0);if(sv&&sv.gone)sv=0;
   let hv='a';if(sv&&sv.hr!=null&&sv.hr!=='a'){hv=String(sv.hr);d=detect(b.M,+sv.hr)}
-  const p={f:f.name,snd,fsnd:snd,sv,d,sig,M:b.M,sn:b.sn,hv,auto:autoOf(sv,snd)};
+  const p={f:f.name,snd,fsnd:snd,sv,d,sig,M:b.M,sn:b.sn,hv,auto:autoOf(sv,snd),sheets:b.all};
   if(sv){p.d.map=mergeMap(sv,d.map);if(p.auto){if(sv.auto&&!sv.snds){sv.snds={[snd]:true};db('put',sv,'m2:'+sig).catch(()=>0)}await imp(p);continue}}
   PF.push(p);panel()}catch(err){alert('تعذر قراءة '+f.name+': '+err.message)}}}
 const FC={send:'#e0e0e0',name:'#ffcc80',addr:'#a5d6a7',phone:'#90caf9',phone2:'#b39ddb',prod:'#f48fb1',amt:'#fff176',code:'#80cbc4',note:'#bcaaa4',qty:'#ffab91'};
@@ -931,12 +931,19 @@ function pvTop(){const w=$('pv0'),t=$('pvt');if(!w||!t)return;t.firstChild.style
  if(!t._s){t._s=1;t.onscroll=()=>{if(w.scrollLeft!=t.scrollLeft)w.scrollLeft=t.scrollLeft};w.onscroll=()=>{if(t.scrollLeft!=w.scrollLeft)t.scrollLeft=w.scrollLeft}}}
 function pvEye(j){const p=PF[0];if(!p.hide)p.hide=new Set();if(j<0)p.hide.clear();else if(p.hide.has(j))p.hide.delete(j);else p.hide.add(j);$('pv0').innerHTML=pvh(p,true);pvTop()}
 function smpU(f){const p=PF[0];warnU();$('x0'+f).textContent=smp(p,$('s0'+f).value);$('pv0').innerHTML=pvh(p,true);pvTop()}
+function shSel(p){if(!p.sheets||!p.sheets.length)return'';const best=p.sheets.reduce((a,b)=>b.k>a.k?b:a);
+ return'<div class="shp">📑 الورقة: <select id="shs" onchange="reSh(this.value)">'+p.sheets.map((x,i)=>'<option value="'+i+'"'+(x.sn===p.sn?' selected':'')+'>'+e(x.sn)+' ('+x.k+' صف'+(x===best&&p.sheets.length>1?' — مقترحة':'')+')</option>').join('')+'</select> <small>اختار الورقة اللي تستورد منها (الأعمدة والمعاينة بتتغير مع اختيارك)</small></div>'}
+async function reSh(i){const p=PF[0],x=p.sheets[+i];if(!x)return;if(x.k<2){alert('الورقة دي فاضية: '+x.sn);panel();return}
+ p.M=x.M;p.sn=x.sn;p.hv='a';p.hide=null;p.d=detect(x.M);p.sig=(p.d.h>=0?p.d.hd.join('|'):'n'+(p.d.D[0]||[]).length)+'#'+x.sn;
+ let sv=await db('get','m2:'+p.sig).catch(()=>0);if(sv&&sv.gone)sv=0;p.sv=sv;p.auto=autoOf(sv,p.fsnd);
+ if(sv){if(sv.hr!=null&&sv.hr!=='a'){p.hv=String(sv.hr);p.d=detect(x.M,+sv.hr)}p.d.map=mergeMap(sv,p.d.map)}
+ panel()}
 function reHr(){const p=PF[0];p.snd=cl($('sd0').value)||p.snd;p.hv=$('hr0').value;p.d=detect(p.M,p.hv=='a'?undefined:+p.hv);if(p.hv=='a')p.d=detect(p.M);panel()}
 function panel(){const o=$('mp');if(!PF.length){o.innerHTML='';return}
  const p=PF[0];if(isSh(p)&&p.d.map.send==null)detSend(p);const n=Math.max(...p.d.D.slice(0,20).map(r=>r.length),(p.d.hd||[]).length),col=j=>XLSX.utils.encode_col(j)+': '+e(cl(p.d.hd[j]||'').slice(0,32)||'(بدون اسم)');
  const sel=f=>'<select id="s0'+f+'" style="background:'+FC[f]+';color:#111;font-weight:bold;border:2px solid '+FC[f]+'" onchange="smpU(\''+f+'\')"><option value="">— بدون —</option>'+[...Array(n).keys()].map(j=>'<option value="'+j+'"'+(p.d.map[f]===j?' selected':'')+'>'+col(j)+'</option>').join('')+'</select>';
  const hr=['<option value="a"'+(p.hv=='a'?' selected':'')+'>تلقائي</option>','<option value="-1"'+(p.hv=='-1'?' selected':'')+'>بدون رأس جدول</option>'].concat([0,1,2,3,4].map(i=>'<option value="'+i+'"'+(p.hv==String(i)?' selected':'')+'>الصف '+(i+1)+'</option>')).join('');
- setTimeout(()=>{warnU();pvTop()},0);o.innerHTML='<div class="ov"><div class="dlg"><h3>تحديد الأعمدة: '+e(p.f)+'</h3><div style="margin:6px 0"><button onclick="goImp()">استيراد</button> <label class="swl" title="يحفظ الأعمدة اللي اخترتها ويستورد الملفات بنفس الشكل تلقائي المرة الجاية"><span class="sw"><input type="checkbox" id="aut"'+(p.auto?' checked':'')+'><i></i></span> ⚡ استيراد تلقائي المرة الجاية</label><button class="s" onclick="PF.shift();panel()">إلغاء</button>'+(PF.length>1?' <small>(وفي '+(PF.length-1)+' ملف تاني مستني)</small>':'')+'</div><div>الراسل: <input id="sd0" value="'+e(p.snd)+'"> &nbsp; رأس الجدول: <select id="hr0" onchange="reHr()">'+hr+'</select> <small>(الورقة: '+e(p.sn||'')+' | '+p.d.D.length+' صف بيانات'+(p.d.h>=0?'، الرأس في الصف '+(p.d.h+1):'، من غير رأس')+')</small></div><small>معاينة الملف كله ('+p.M.length+' صف) زي ما هو في Excel، اسحب للتمرير. الأعمدة الملونة هي اللي هتتستورد.</small><div id="wn0"></div>'
+ setTimeout(()=>{warnU();pvTop()},0);o.innerHTML='<div class="ov"><div class="dlg"><h3>تحديد الأعمدة: '+e(p.f)+'</h3><div style="margin:6px 0"><button onclick="goImp()">استيراد</button> <label class="swl" title="يحفظ الأعمدة اللي اخترتها ويستورد الملفات بنفس الشكل تلقائي المرة الجاية"><span class="sw"><input type="checkbox" id="aut"'+(p.auto?' checked':'')+'><i></i></span> ⚡ استيراد تلقائي المرة الجاية</label><button class="s" onclick="PF.shift();panel()">إلغاء</button>'+(PF.length>1?' <small>(وفي '+(PF.length-1)+' ملف تاني مستني)</small>':'')+'</div>'+shSel(p)+'<div>الراسل: <input id="sd0" value="'+e(p.snd)+'"> &nbsp; رأس الجدول: <select id="hr0" onchange="reHr()">'+hr+'</select> <small>(الورقة: '+e(p.sn||'')+' | '+p.d.D.length+' صف بيانات'+(p.d.h>=0?'، الرأس في الصف '+(p.d.h+1):'، من غير رأس')+')</small></div><small>معاينة الملف كله ('+p.M.length+' صف) زي ما هو في Excel، اسحب للتمرير. الأعمدة الملونة هي اللي هتتستورد.</small><div id="wn0"></div>'
  +'<div class="mpf">'+Object.keys(FN).map(f=>'<div class="fr"><label style="background:'+FC[f]+';color:#111;padding:3px 10px;border-radius:6px">'+FN[f]+'</label>'+sel(f)+' <small id="x0'+f+'">'+e(smp(p,p.d.map[f]))+'</small></div>').join('')+(isSh(p)?'<div class="fr"><label style="background:'+FC.send+';color:#111;padding:3px 10px;border-radius:6px">الراسل (من عمود في الملف)</label>'+sel('send')+' <small id="x0send">'+e(smp(p,p.d.map.send))+'</small></div>':'')+'</div><div id="pvt" class="pvt"><div></div></div><div class="pvc"><div class="pvw" id="pv0">'+pvh(p)+'</div></div>'
  +'<div style="font-size:12px;opacity:.8">الأعمدة اللي تختارها بتتحفظ دايماً لنفس الشكل. زر ⚡ بيخلّي الملفات بنفس الشكل تتستورد من غير نافذة (ترجّعها من "نسيان إعدادات الأعمدة").'+(p.auto?' <b>الاستيراد التلقائي مفعّل لهذا الشكل حالياً.</b>':'')+'</div>'
  +'</div></div>'}
