@@ -746,6 +746,8 @@ textarea:focus,input:focus,select:focus{border-color:#22c55e;box-shadow:0 0 0 4p
 #side button{border-radius:12px}
 #selbar{border:2px solid #22c55e;border-radius:16px}
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:rgba(148,163,184,.45);border-radius:10px;border:2px solid transparent;background-clip:padding-box}
+
+select{line-height:1.7;min-height:40px;height:auto;padding-top:6px;padding-bottom:6px;overflow:visible}select option{background:var(--c);color:var(--t);font-size:14px;line-height:1.7}
 </style></head><body>
 <h1 style="display:flex;align-items:center"><span>داتا انتري</span><button class="s" id="rfb" onclick="refreshApp()" title="تحديث التطبيق لآخر نسخة" style="font-size:14px;margin:0;margin-inline-start:auto">🔄 تحديث</button></h1>
 <div id="app"><aside id="side"><button class="w1 w12" onclick="fi.click()">📂 فتح ملف Excel</button><input type="file" id="fi" multiple hidden accept=".xlsx,.xls,.xlsm,.xlsb,.csv,.ods" onchange="openF(Array.from(this.files));this.value=''">
