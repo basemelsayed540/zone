@@ -750,7 +750,7 @@ textarea:focus,input:focus,select:focus{border-color:#22c55e;box-shadow:0 0 0 4p
 
 select{line-height:1.7;min-height:40px;height:auto;padding-top:6px;padding-bottom:6px;overflow:visible}select option{background:var(--c);color:var(--t);font-size:14px;line-height:1.7}
 </style></head><body>
-<h1 style="display:flex;align-items:center"><span>داتا انتري</span><button class="s" id="rfb" onclick="refreshApp()" title="تحديث التطبيق لآخر نسخة" style="font-size:14px;margin:0;margin-inline-start:auto">🔄 تحديث</button></h1>
+<h1 style="display:flex;align-items:center"><span>داتا انتري</span><button class="s" id="rfb" onclick="refreshApp()" title="تحديث التطبيق لآخر نسخة" style="font-size:14px;margin:0;margin-inline-start:auto">🔄 تحديث</button><button class="s" id="thb" type="button" onclick="toggleTheme()" title="تبديل الوضع الفاتح / الداكن" style="font-size:14px;margin:0;margin-inline-start:8px">🌙 داكن</button></h1>
 <div id="app"><aside id="side"><button class="w1 w12" onclick="fi.click()">📂 فتح ملف Excel</button><input type="file" id="fi" multiple hidden accept=".xlsx,.xls,.xlsm,.xlsb,.csv,.ods" onchange="openF(Array.from(this.files));this.value=''">
 <button id="exb" onclick="exOpen()">📤 تصدير Excel</button><button class="w13" onclick="runBtn()">🔍 استخراج الزونات</button><hr><button class="s" onclick="backup()">💾 نسخة احتياطية</button><button class="s" onclick="fr.click()">♻ استعادة</button><input type="file" id="fr" hidden accept=".json" onchange="restore(this.files[0]);this.value=''"><div id="sfl"></div></aside><main id="main" data-tab="w">
 <div id="stk"><div class="bar">اليوم: <select id="dsel" onchange="goDay(this.value)"></select><button class="s" id="dbtn" onclick="askDaily()">＋ يومية</button><button class="s" id="ddel" onclick="delDay()" title="حذف اليومية المختارة (بكلمة مرور)">🗑</button><span id="spb" class="spb" style="display:none"><i></i><b></b></span> <span id="gearw"><button class="s" id="gear" onclick="gearToggle(event)" title="إظهار / إخفاء الأعمدة">⚙</button><div id="gpop" onclick="event.stopPropagation()"></div></span> <small>(اليوميات اللي فيها بيانات. الاستيراد والكتابة بيتسجلوا على اليومية المختارة)</small> <small id="bk"></small></div><div class="bar" style="display:none"><button class="s" id="bdir" onclick="pickDir()">الحفظ التلقائي في فولدر</button> <small id="as"></small></div>
@@ -1811,4 +1811,15 @@ async function boot(){if(!SBOK()){await init();return}
  if(SES&&SES.refresh_token)await startApp();else showLogin()}
 
 if(typeof document!='undefined'&&document.body)boot();
-</script><script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>0))</script></body></html>
+</script><script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>0))</script><script>/* theme toggle: only flips the prefers-color-scheme media rules; touches no data */
+(function(){var K='zone-theme',R=[],root=document.documentElement,mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+function walk(l){for(var i=0;i<l.length;i++){var r=l[i];if(r.type===4&&/prefers-color-scheme\s*:\s*dark/.test(r.media.mediaText))R.push([r,r.media.mediaText]);if(r.type===4&&r.cssRules)walk(r.cssRules)}}
+try{for(var i=0;i<document.styleSheets.length;i++){try{walk(document.styleSheets[i].cssRules)}catch(e){}}}catch(e){}
+function get(){try{var v=localStorage.getItem(K);return v==='dark'||v==='light'?v:''}catch(e){return''}}
+function isDark(m){return m?m==='dark':!!(mq&&mq.matches)}
+function apply(m){R.forEach(function(x){try{x[0].media.mediaText=m==='dark'?x[1].replace(/\(\s*prefers-color-scheme\s*:\s*dark\s*\)/g,'(min-width:0px)'):m==='light'?'not all':x[1]}catch(e){}});
+ root.style.colorScheme=m||'';var b=document.getElementById('thb');if(b){var d=isDark(m);b.textContent=d?'☀️ فاتح':'🌙 داكن';b.title=d?'التحويل للوضع الفاتح':'التحويل للوضع الداكن'}}
+window.toggleTheme=function(){var n=isDark(get())?'light':'dark';try{localStorage.setItem(K,n)}catch(e){}apply(n)};
+apply(get());if(mq&&mq.addEventListener)mq.addEventListener('change',function(){if(!get())apply('')});
+})();</script>
+</body></html>
