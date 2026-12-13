@@ -1,0 +1,32 @@
+name: Build Windows EXE
+on:
+  push:
+    branches: [main]
+    paths: ['desktop/**', '.github/workflows/exe.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      - name: Install
+        working-directory: desktop
+        run: npm install --no-audit --no-fund
+      - name: Build (portable exe, 64-bit and 32-bit)
+        working-directory: desktop
+        run: npm run dist
+      - name: List output
+        run: dir desktop\dist
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: exe-latest
+          name: Windows EXE (latest)
+          body: Download ZoneFinder-x64.exe (most PCs) or ZoneFinder-ia32.exe (32-bit Windows). No install needed. Works on Windows 7, 8, 10 and 11. The app opens the website, so later site changes appear by themselves.
+          files: |
+            desktop/dist/ZoneFinder-x64.exe
+            desktop/dist/ZoneFinder-ia32.exe
