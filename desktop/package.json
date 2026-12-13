@@ -1,0 +1,28 @@
+{
+  "name": "zone-finder-desktop",
+  "productName": "Zone Finder",
+  "version": "1.0.0",
+  "description": "Zone Finder desktop shell: opens https://basemelsayed540.github.io/zone/ only",
+  "main": "main.js",
+  "author": "Zone",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable --x64 --ia32 --publish never"
+  },
+  "devDependencies": {
+    "electron": "22.3.27",
+    "electron-builder": "24.13.3"
+  },
+  "build": {
+    "appId": "com.zone.finder.desktop",
+    "productName": "Zone Finder",
+    "files": ["main.js", "offline.html"],
+    "win": {
+      "target": ["portable"],
+      "artifactName": "ZoneFinder-${arch}.${ext}"
+    },
+    "directories": { "output": "dist" }
+  }
+}
