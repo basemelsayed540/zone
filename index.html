@@ -244,7 +244,7 @@ button.s:hover {
 #t4 { --tc: #0891b2; }
 #t6 { --tc: #d97706; }
 #t8 { --tc: #7c3aed; }
-#main[data-tab=a]{--tc:#7c3aed}
+#main[data-tab=a]{--tc:#7c3aed}#main[data-tab=m]{--tc:#475569}
 #t5 { --tc: #be185d; }
 #main { --tc: #15803d; }
 #main[data-tab=w] { --tc: #15803d; }
@@ -754,7 +754,7 @@ select{line-height:1.7;min-height:40px;height:auto;padding-top:6px;padding-botto
 <div id="app"><aside id="side"><button class="w1 w12" onclick="fi.click()">📂 فتح ملف Excel</button><input type="file" id="fi" multiple hidden accept=".xlsx,.xls,.xlsm,.xlsb,.csv,.ods" onchange="openF(Array.from(this.files));this.value=''">
 <button id="exb" onclick="exOpen()">📤 تصدير Excel</button><button class="w13" onclick="runBtn()">🔍 استخراج الزونات</button><hr><button class="s" onclick="backup()">💾 نسخة احتياطية</button><button class="s" onclick="fr.click()">♻ استعادة</button><input type="file" id="fr" hidden accept=".json" onchange="restore(this.files[0]);this.value=''"><div id="sfl"></div></aside><main id="main" data-tab="w">
 <div id="stk"><div class="bar">اليوم: <select id="dsel" onchange="goDay(this.value)"></select><button class="s" id="dbtn" onclick="askDaily()">＋ يومية</button><button class="s" id="ddel" onclick="delDay()" title="حذف اليومية المختارة (بكلمة مرور)">🗑</button><span id="spb" class="spb" style="display:none"><i></i><b></b></span> <span id="gearw"><button class="s" id="gear" onclick="gearToggle(event)" title="إظهار / إخفاء الأعمدة">⚙</button><div id="gpop" onclick="event.stopPropagation()"></div></span> <small>(اليوميات اللي فيها بيانات. الاستيراد والكتابة بيتسجلوا على اليومية المختارة)</small> <small id="bk"></small></div><div class="bar" style="display:none"><button class="s" id="bdir" onclick="pickDir()">الحفظ التلقائي في فولدر</button> <small id="as"></small></div>
-<div class="row1"><button id="t1" class="tb on" onclick="tab('w')">الملف الحالي</button><button id="t2" class="tb" onclick="tab('t')">الشيتات</button><button id="t7" class="tb" onclick="tab('k')">الشيخ</button><button id="t3" class="tb" onclick="tab('b')">بومبو</button><button id="t4" class="tb" onclick="tab('g')">تصوير</button><button id="t6" class="tb" onclick="tab('q')">القيد</button><button id="t10" class="tb" onclick="tab('h')">حسن نشات</button><button id="t8" class="tb" onclick="tab('a')">⚡ الاستيراد التلقائي</button><button id="t9" class="tb" onclick="tab('z')">📍 الزونات المسجلة</button><button id="t5" class="tb" onclick="tab('s')">مقارنة الراسلين</button></div>
+<div class="row1"><button id="t1" class="tb on" onclick="tab('w')">الملف الحالي</button><button id="t2" class="tb" onclick="tab('t')">الشيتات</button><button id="t7" class="tb" onclick="tab('k')">الشيخ</button><button id="t3" class="tb" onclick="tab('b')">بومبو</button><button id="t4" class="tb" onclick="tab('g')">تصوير</button><button id="t11" class="tb" onclick="tab('m')">البيانات المجمعة</button><button id="t6" class="tb" onclick="tab('q')">القيد</button><button id="t10" class="tb" onclick="tab('h')">حسن نشات</button><button id="t8" class="tb" onclick="tab('a')">⚡ الاستيراد التلقائي</button><button id="t9" class="tb" onclick="tab('z')">📍 الزونات المسجلة</button><button id="t5" class="tb" onclick="tab('s')">مقارنة الراسلين</button></div>
 </div><div class="bar"></div>
 <div id="mp"></div><div class="row2"><span id="sum"></span><button class="s w3" onclick="ex()" style="display:none">📤 تصدير Excel</button><button class="s w4" onclick="ex()" style="display:none">📤 تصدير Excel</button><button class="s wh" onclick="fi.click()" style="display:none">📂 فتح ملف Excel (حسن نشات)</button><button class="s wbg" onclick="gPasteAsk()" style="display:none">📋 لصق</button><span class="wbg" style="display:none"><input id="tq" type="search" placeholder="🔍 بحث: اسم العميل / هاتف / هاتف بديل" autocomplete="off" oninput="tqSet(this.value)" style="width:260px;max-width:100%"> <small id="tqc"></small></span><button class="s wq" onclick="$('fq').click()" style="display:none">📥 رفع ملف (ALL ← قيد)</button><input type="file" id="fq" accept=".xlsx,.xlsb,.xls,.xlsm,.csv" style="display:none" onchange="qUp(this)"><button class="s wns" id="bwr" onclick="wr()" title="عرض النص كامل">عرض النص كامل</button><button class="s wns" onclick="rzReset()" title="اسحب حافة رأس العمود لتغيير عرضه (دبل كليك يرجّعه)">إعادة ضبط الأعمدة</button><button class="s w1 w12" onclick="mv()">➡ نقل للشيتات</button></div><div class="bar"><small id="msg"></small></div><div class="wrap"><table id="out"></table></div><div id="autow" style="display:none"></div><div id="zonew" style="display:none"></div><div id="cmpw"><div style="padding:6px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center"><input id="sga" placeholder="اسم راسل جديد لقائمتي" onkeydown="if(event.key=='Enter')sgAdd()"> <button class="s" onclick="sgAdd()">➕ إضافة</button> <button class="s" onclick="sgEditBtn()">✎ تعديل المحدد</button> <button class="o" onclick="sgDelBtn()">🗑 حذف المحدد من قائمتي</button></div><div class="wrap sgw"><table id="sgt"></table></div><small>اكتب في عمود "قائمة راسليني" كل الراسلين اللي بتشتغل معاهم (مرة واحدة، وتفضل محفوظة كل يوم في قاعدة البيانات). العمود التالت بيظهر الراسلين اللي في قايمتك ومش موجودين في شحنات اليوم المختار. اضغط مرتين على خلية للكتابة، واسحب بالماوس للتحديد، واضغط على عنوان العمود لتحديده ونسخه، وDelete بيمسح.</small></div><div id="selbar" style="display:none"><b id="selcnt"></b><button onclick="copySel()">📋 نسخ</button><button class="s" id="bdel" onclick="delSel()">🗑 حذف المحدد (0)</button><button class="w1 w12" onclick="mvSel()">➡ نقل لتبويب الشيتات</button></div>
 <details class="w1"><summary>لصق عناوين فقط</summary><textarea id="in" placeholder="عنوان في كل سطر"></textarea><button onclick="paste()">إضافة لليوم</button></details>
@@ -836,8 +836,8 @@ const saveCW=()=>saveCWi('cw',CW);
 let SEL=new Set();const vis=x=>!((F!='all'&&x.s!=F)||!rowOk(x));
 const $=id=>document.getElementById(id),e=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const save=()=>db0('put',{w:RW,t:RT,k:RK,b:RB,g:RG,h:RH,q:RQ,u:Date.now()},DAY).then(()=>{SY.dirty.add(DAY);saveDirty();kick(1200);bkNote();asched();return days()},()=>alert('المتصفح مانع الحفظ الدائم، البيانات هتفضل لحد ما تقفل الصفحة'));
-async function goDay(d){Object.keys(CFV).forEach(k=>delete CFV[k]);let v=null;if(d&&isDay(d)){let n0;do{n0=MV[d]||0;v=await db('get',d).catch(()=>0)}while((MV[d]||0)!=n0);DAY=d}else DAY=today();if(Array.isArray(v)){RW=v;RT=[];RK=[];RB=[];RG=[];RH=[];RQ=[]}else{RW=(v&&v.w)||[];RT=(v&&v.t)||[];RK=(v&&v.k)||[];RB=(v&&v.b)||[];RG=(v&&v.g)||[];RH=(v&&v.h)||[];RQ=(v&&v.q)||[]}R=TAB=='w'?RW:TAB=='t'?RT:TAB=='k'?RK:TAB=='b'?RB:TAB=='g'?RG:TAB=='h'?RH:RQ;F='all';SF='';SEL.clear();gReset();draw();await days();if(SY.started&&d&&isDay(d)){SY.pullDay=DAY;kick(100)}}
-function tab(t){TAB=t;NC=t=='q'?NCQ:NC10;R=t=='w'?RW:t=='t'?RT:t=='k'?RK:t=='b'?RB:t=='g'?RG:t=='h'?RH:RQ;F='all';SF='';TQ='';if($('tq'))$('tq').value='';SEL.clear();gReset();draw();updSel()}
+async function goDay(d){Object.keys(CFV).forEach(k=>delete CFV[k]);let v=null;if(d&&isDay(d)){let n0;do{n0=MV[d]||0;v=await db('get',d).catch(()=>0)}while((MV[d]||0)!=n0);DAY=d}else DAY=today();if(Array.isArray(v)){RW=v;RT=[];RK=[];RB=[];RG=[];RH=[];RQ=[]}else{RW=(v&&v.w)||[];RT=(v&&v.t)||[];RK=(v&&v.k)||[];RB=(v&&v.b)||[];RG=(v&&v.g)||[];RH=(v&&v.h)||[];RQ=(v&&v.q)||[]}R=TAB=='m'?[]:TAB=='w'?RW:TAB=='t'?RT:TAB=='k'?RK:TAB=='b'?RB:TAB=='g'?RG:TAB=='h'?RH:RQ;F='all';SF='';SEL.clear();gReset();draw();await days();if(SY.started&&d&&isDay(d)){SY.pullDay=DAY;kick(100)}}
+function tab(t){TAB=t;NC=t=='q'?NCQ:NC10;R=t=='m'?[]:t=='w'?RW:t=='t'?RT:t=='k'?RK:t=='b'?RB:t=='g'?RG:t=='h'?RH:RQ;F='all';SF='';TQ='';if($('tq'))$('tq').value='';SEL.clear();gReset();draw();updSel()}
 const cnt=r=>Array.isArray(r)?r.length:((r.w||[]).length+(r.t||[]).length+(r.k||[]).length+(r.b||[]).length+(r.g||[]).length+(r.h||[]).length+(r.q||[]).length);
 async function refreshApp(){const b=$('rfb');if(b){b.disabled=true;b.textContent='⏳ جاري التحديث...'}
  try{await Promise.race([syncCycle(),new Promise(r=>setTimeout(r,4000))])}catch(e){}
@@ -996,7 +996,7 @@ const runBtn=()=>GT(TAB)?runG():run();
 function runG(){load();let f=0,nz=0,na=0,ch=0;gArr().forEach(r=>{if(!r||!r.a||!String(r.a).trim()){na++;return}const c=cls(String(r.a));if(c&&c.z){const old=String(r.z==null?'':r.z).trim();if(old&&old!==c.z)ch++;r.z=c.z;f++}else nz++});
  if(f)gRender();else draw();$('msg').textContent='استخراج الزونات: اتكتب '+f+' زون'+(ch?' (منهم '+ch+' اتغيّر عن اللي كان مكتوب)':'')+(nz?' | '+nz+' عنوان مالقيتش ليه زون (الزون سابته زي ما هو)':'')+(na?' | '+na+' صف من غير عنوان':'')}
 const SFL=[];let SFQ='';
-function sfDraw(){const o=$('sfl');if(!o)return;if(TAB=='s'||TAB=='a'||TAB=='z'){o.style.display='none';return}o.style.display='';
+function sfDraw(){const o=$('sfl');if(!o)return;if(TAB=='s'||TAB=='a'||TAB=='z'||TAB=='m'){o.style.display='none';return}o.style.display='';
  const m=new Map();R.forEach(x=>{const nm=String(x&&x.sn!=null?x.sn:'').trim();if(!nm||nm=='لصق')return;const k=snk(nm);if(!k)return;const e2=m.get(k);if(e2)e2.n++;else m.set(k,{k,nm,n:1})});
  if(SF&&!m.has(SF))SF='';
  const AL=[...m.values()],qn=acNorm(SFQ),L=qn?AL.filter(x=>acNorm(x.nm).includes(qn)):AL;SFL.length=0;L.forEach(x=>SFL.push(x.k));
@@ -1037,22 +1037,28 @@ function zed(i,j,v){v=cl(v);const c=kwList();if(!c[i])return;if(!v){zlist();retu
 function zdel(i){const c=kwList();if(!c[i])return;if(!confirm('حذف "'+c[i][0]+' ← '+c[i][1]+'" ؟'))return;c.splice(i,1);kwSave(c);load();zlist()}
 function kdel(i){const c=kwList();c.splice(i,1);kwSave(c);load()}
 async function paste(){await toDay();tab('w');load();$('in').value.split('\n').map(cl).filter(Boolean).forEach(a=>RW.push({n:'',a,z:'',p:'',ph:'',ph2:'',m:'',sn:'لصق',c:'',ar:'',s:'n',nt:'لم يُستخرج',o:null,pk:-1}));$('in').value='';save();draw()}
+// البيانات المجمعة: عرض للقراءة فقط بنفس ترتيب تصدير "البيانات المجمعة": الملف الحالي ثم الشيتات ثم الشيخ ثم بومبو ثم تصوير
+function mRows(){const o=[],F=['n','a','z','p','ph','ph2','m','sn','c','cn','nn'];[[RW,'الملف الحالي',1],[RT,'الشيتات',1],[RK,'الشيخ',1],[RB,'بومبو',0],[RG,'تصوير',0]].forEach(([A,nm,w])=>A.forEach(x=>{if(!x)return;const l=F.map(c=>{const v=c=='cn'&&w?x.q:x[c];return v==null?'':String(v)});if(l.some(v=>v!==''))o.push([nm].concat(l))}));return o}
+function drawM(){const A=mRows(),L=TQ?A.filter(r=>tqHit({n:r[1],ph:r[5],ph2:r[6]})):A,NM=['الملف الحالي','الشيتات','الشيخ','بومبو','تصوير'],CWM=[44,100,150,280,130,180,110,110,70,110,100,60,260];
+ $('sum').innerHTML='<span style="font-size:13px;opacity:.85">الإجمالي '+L.length+' — '+NM.map(n=>n+' '+L.filter(r=>r[0]==n).length).join(' · ')+' (عرض للقراءة فقط)</span>';
+ $('out').innerHTML='<colgroup>'+CWM.map(w=>'<col style="width:'+w+'px">').join('')+'</colgroup><tr>'+['#','المصدر','اسم العميل','العنوان','الزون','المنتج','الهاتف','هاتف بديل','المبلغ','الراسل','كود الشحنة','العدد','ملاحظات'].map(h=>'<th>'+h+'</th>').join('')+'</tr>'+L.map((r,i)=>'<tr><td>'+(i+1)+'</td>'+r.map(v=>'<td title="'+e(v)+'">'+e(v)+'</td>').join('')+'</tr>').join('');
+ if($('out').style)$('out').style.width=CWM.reduce((x,y)=>x+y,0)+'px'}
 function draw(){const BG=GT(TAB);
  $('main').dataset.tab=TAB;$('cmpw').style.display=TAB=='s'?'block':'none';$('autow').style.display=TAB=='a'?'block':'none';$('zonew').style.display=TAB=='z'?'block':'none';$('t9').className='tb'+(TAB=='z'?' on':'');document.querySelector('.wrap').style.display=TAB=='s'||TAB=='a'||TAB=='z'?'none':'';$('t8').className='tb'+(TAB=='a'?' on':'');
  if(BG)gTrim();
  sfDraw();
- $('t1').textContent='الملف الحالي ('+RW.length+')';$('t2').textContent='الشيتات ('+RT.length+')';$('t7').textContent='الشيخ ('+RK.length+')';$('t3').textContent='بومبو ('+RB.length+')';$('t4').textContent='تصوير ('+RG.length+')';$('t6').textContent='القيد ('+RQ.length+')';$('t10').textContent='حسن نشات ('+RH.length+')';document.querySelectorAll('button[onclick="mv()"]').forEach(b=>b.classList.toggle('blk',RW.length>0));
- $('t1').className='tb'+(TAB=='w'?' on':'');$('t2').className='tb'+(TAB=='t'?' on':'');$('t7').className='tb'+(TAB=='k'?' on':'');$('t3').className='tb'+(TAB=='b'?' on':'');$('t4').className='tb'+(TAB=='g'?' on':'');$('t6').className='tb'+(TAB=='q'?' on':'');$('t10').className='tb'+(TAB=='h'?' on':'');$('t5').className='tb'+(TAB=='s'?' on':'');
- if($('out').style)$('out').style.setProperty('--p',TAB=='w'?'#15803d':TAB=='t'?'#ea580c':TAB=='k'?'#0d9488':TAB=='b'?'#7c3aed':TAB=='q'?'#d97706':TAB=='h'?'#be185d':'#0891b2');
+ $('t1').textContent='الملف الحالي ('+RW.length+')';$('t2').textContent='الشيتات ('+RT.length+')';$('t7').textContent='الشيخ ('+RK.length+')';$('t3').textContent='بومبو ('+RB.length+')';$('t4').textContent='تصوير ('+RG.length+')';$('t6').textContent='القيد ('+RQ.length+')';$('t10').textContent='حسن نشات ('+RH.length+')';$('t11').textContent='البيانات المجمعة ('+mRows().length+')';document.querySelectorAll('button[onclick="mv()"]').forEach(b=>b.classList.toggle('blk',RW.length>0));
+ $('t1').className='tb'+(TAB=='w'?' on':'');$('t2').className='tb'+(TAB=='t'?' on':'');$('t7').className='tb'+(TAB=='k'?' on':'');$('t3').className='tb'+(TAB=='b'?' on':'');$('t4').className='tb'+(TAB=='g'?' on':'');$('t6').className='tb'+(TAB=='q'?' on':'');$('t10').className='tb'+(TAB=='h'?' on':'');$('t11').className='tb'+(TAB=='m'?' on':'');$('t5').className='tb'+(TAB=='s'?' on':'');
+ if($('out').style)$('out').style.setProperty('--p',TAB=='w'?'#15803d':TAB=='t'?'#ea580c':TAB=='k'?'#0d9488':TAB=='b'?'#7c3aed':TAB=='q'?'#d97706':TAB=='h'?'#be185d':TAB=='m'?'#475569':'#0891b2');
  if(document.querySelectorAll){document.querySelectorAll('.w1,.w2,.w3,.w4,.w12,.w13,.wbg,.wns,.wq,.wh').forEach(b=>{const c=b.classList;
   let v=true;
   if(c.contains('w1')&&TAB!='w')v=false;
   if(c.contains('w2')&&TAB!='t')v=false;
   if(c.contains('w3')&&TAB!='b')v=false;
   if(c.contains('w4')&&TAB!='g'&&TAB!='q'&&TAB!='h')v=false;
-  if(c.contains('w12')&&(BG||TAB=='s'||TAB=='a'||TAB=='z'))v=false;
-  if(c.contains('w13')&&(TAB=='s'||TAB=='a'||TAB=='z'))v=false;
-  if(c.contains('wns')&&(TAB=='s'||TAB=='a'||TAB=='z'))v=false;
+  if(c.contains('w12')&&(BG||TAB=='s'||TAB=='a'||TAB=='z'||TAB=='m'))v=false;
+  if(c.contains('w13')&&(TAB=='s'||TAB=='a'||TAB=='z'||TAB=='m'))v=false;
+  if(c.contains('wns')&&(TAB=='s'||TAB=='a'||TAB=='z'||TAB=='m'))v=false;
   if(c.contains('wbg')&&!BG)v=false;
   if(c.contains('wq')&&TAB!='q')v=false;
   if(c.contains('wh')&&TAB!='h')v=false;
@@ -1060,6 +1066,7 @@ function draw(){const BG=GT(TAB);
  if(TAB=='s'){$('sum').innerHTML='';drawS();return}
  if(TAB=='a'){$('sum').innerHTML='';drawA();return}
  if(TAB=='z'){$('sum').innerHTML='';drawZ();return}
+ if(TAB=='m'){drawM();return}
  const c=s=>V().filter(x=>x.s==s).length,nn=c('n');
  $('sum').innerHTML=BG?'':([['all','الإجمالي '+V().length],['a','تلقائي '+c('a')],['r','مراجعة '+c('r')],['u','غير محدد '+c('u')]].concat(nn?[['n','لم يُستخرج '+nn]]:[]).map(([k,l])=>'<button class="f'+(F==k?' on':'')+'" onclick="F=\''+k+'\';draw()">'+l+'</button>').join('')+(cfOn()?'<button class="f on" onclick="cfClear()">✖ مسح فلاتر الأعمدة</button>':''));
  if(BG){drawN();return}
@@ -1284,7 +1291,7 @@ try{const v=fixCWN(JSON.parse(localStorage.getItem('cwb')||'null'));if(v)CWB=v}c
 try{const v=fixCWN(JSON.parse(localStorage.getItem('cwg')||'null'));if(v)CWG=v}catch(e){}
 const gCW=()=>TAB=='b'?CWB:TAB=='g'?CWG:TAB=='h'?CWH:TAB=='q'?CWQ:CW;
 const cwKey=()=>TAB=='b'?'cwb':TAB=='g'?'cwg':TAB=='h'?'cwh':TAB=='q'?'cwq':'cw';
-const gArr=()=>TAB=='w'?RW:TAB=='t'?RT:TAB=='k'?RK:TAB=='b'?RB:TAB=='g'?RG:TAB=='h'?RH:RQ;
+const gArr=()=>TAB=='m'?[]:TAB=='w'?RW:TAB=='t'?RT:TAB=='k'?RK:TAB=='b'?RB:TAB=='g'?RG:TAB=='h'?RH:RQ;
 const gSet=v=>{if(TAB=='w')RW=v;else if(TAB=='t')RT=v;else if(TAB=='k')RK=v;else if(TAB=='b')RB=v;else if(TAB=='g')RG=v;else if(TAB=='h')RH=v;else RQ=v;R=v};
 const gBlank=()=>{const o={};NC.forEach(c=>o[c[0]]='');return o};
 const gVal=(r,f)=>r&&r[f]!=null?String(r[f]):'';
