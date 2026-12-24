@@ -1046,10 +1046,13 @@ function kdel(i){const c=kwList();c.splice(i,1);kwSave(c);load()}
 async function paste(){await toDay();tab('w');load();$('in').value.split('\n').map(cl).filter(Boolean).forEach(a=>RW.push({n:'',a,z:'',p:'',ph:'',ph2:'',m:'',sn:'لصق',c:'',ar:'',s:'n',nt:'لم يُستخرج',o:null,pk:-1}));$('in').value='';save();draw()}
 // البيانات المجمعة: عرض للقراءة فقط بنفس ترتيب تصدير "البيانات المجمعة": الملف الحالي ثم الشيتات ثم الشيخ ثم بومبو ثم تصوير
 function mRows(){const o=[],F=['n','a','z','p','ph','ph2','m','sn','c','cn','nn'];[[RW,'الملف الحالي',1],[RT,'الشيتات',1],[RK,'الشيخ',1],[RB,'بومبو',0],[RG,'تصوير',0]].forEach(([A,nm,w])=>A.forEach(x=>{if(!x)return;const l=F.map(c=>{const v=c=='cn'&&w?x.q:x[c];return v==null?'':String(v)});if(l.some(v=>v!==''))o.push([nm].concat(l))}));return o}
-function drawM(){const A=mRows(),L=A.filter(r=>(!MS||r[0]==MSN[MS-1])&&(!SF||snk(r[8])==SF)&&(!TQ||tqHit({n:r[1],ph:r[5],ph2:r[6]}))),NM=MSN,CWM=[44,100,150,280,130,180,110,110,70,110,100,60,260];
+let ML=[];
+function drawM(){const A=mRows(),L=A.filter(r=>(!MS||r[0]==MSN[MS-1])&&(!SF||snk(r[8])==SF)&&(!TQ||tqHit({n:r[1],ph:r[5],ph2:r[6]}))),NM=MSN,CWM=[36,44,100,150,280,130,180,110,110,70,110,100,60,260];
  $('sum').innerHTML='<span style="font-size:13px;opacity:.85">الإجمالي '+L.length+' — '+NM.map(n=>n+' '+L.filter(r=>r[0]==n).length).join(' · ')+' (عرض للقراءة فقط)</span>';
- $('out').innerHTML='<colgroup>'+CWM.map(w=>'<col style="width:'+w+'px">').join('')+'</colgroup><tr>'+['#','المصدر','اسم العميل','العنوان','الزون','المنتج','الهاتف','هاتف بديل','المبلغ','الراسل','كود الشحنة','العدد','ملاحظات'].map(h=>'<th>'+h+'</th>').join('')+'</tr>'+L.map((r,i)=>'<tr><td>'+(i+1)+'</td>'+r.map(v=>'<td title="'+e(v)+'">'+e(v)+'</td>').join('')+'</tr>').join('');
- if($('out').style)$('out').style.width=CWM.reduce((x,y)=>x+y,0)+'px'}
+ $('out').innerHTML='<colgroup>'+CWM.map(w=>'<col style="width:'+w+'px">').join('')+'</colgroup><tr>'+['<input type="checkbox" id="sa" onchange="tgAllM(this.checked)">','#','المصدر','اسم العميل','العنوان','الزون','المنتج','الهاتف','هاتف بديل','المبلغ','الراسل','كود الشحنة','العدد','ملاحظات'].map(h=>'<th>'+h+'</th>').join('')+'</tr>'+L.map((r,i)=>'<tr'+(SEL.has(i)?' class="sl"':'')+'><td><input type="checkbox"'+(SEL.has(i)?' checked':'')+' onclick="tgM('+i+',this.checked,event)"></td><td>'+(i+1)+'</td>'+r.map(v=>'<td title="'+e(v)+'">'+e(v)+'</td>').join('')+'</tr>').join('');
+ if($('out').style)$('out').style.width=CWM.reduce((x,y)=>x+y,0)+'px';ML=L;[...SEL].forEach(k=>{if(!(k<L.length))SEL.delete(k)});updSel()}
+function tgM(i,c,ev){if(ev&&ev.shiftKey&&LAST!=null&&LAST!=i){const a=Math.min(LAST,i),b=Math.max(LAST,i);for(let k=a;k<=b;k++)c?SEL.add(k):SEL.delete(k);LAST=i;drawM();return}LAST=i;c?SEL.add(i):SEL.delete(i);const tr=ev&&ev.target&&ev.target.closest('tr');if(tr)tr.classList.toggle('sl',c);updSel()}
+function tgAllM(c){ML.forEach((r,i)=>c?SEL.add(i):SEL.delete(i));drawM()}
 function draw(){const BG=GT(TAB);
  $('main').dataset.tab=TAB;$('cmpw').style.display=TAB=='s'?'block':'none';$('autow').style.display=TAB=='a'?'block':'none';$('zonew').style.display=TAB=='z'?'block':'none';$('t9').className='tb'+(TAB=='z'?' on':'');document.querySelector('.wrap').style.display=TAB=='s'||TAB=='a'||TAB=='z'?'none':'';$('t8').className='tb'+(TAB=='a'?' on':'');
  if(BG)gTrim();
@@ -1160,7 +1163,7 @@ async function initDir(){if(!window.showDirectoryPicker){const b=$('bdir');if(b&
  $('bdir').textContent='تغيير فولدر الحفظ التلقائي';
  if(await dirOk(false)){await chkFolder();AS('✓ الحفظ التلقائي شغال في فولدر "'+DH.name+'"')}else{AS('⚠ اضغط "تفعيل الحفظ التلقائي" (المتصفح بيطلب إذن في كل مرة تفتح فيها التطبيق)');$('bdir').textContent='تفعيل الحفظ التلقائي'}}
 function wr(){const t=$('out');t.classList.toggle('wr');$('bwr').textContent=t.classList.contains('wr')?'اختصار النص':'عرض النص كامل'}
-function updSel(){$('bdel').textContent='🗑 حذف المحدد ('+SEL.size+')';$('selbar').style.display=SEL.size?'':'none';$('selcnt').textContent='المحدد: '+SEL.size;const vs=R.filter(vis),a=$('sa');if(a)a.checked=vs.length>0&&vs.every(x=>SEL.has(x));selStat()}
+function updSel(){if(TAB=='m'){$('bdel').style.display='none';$('selbar').style.display=SEL.size?'':'none';$('selcnt').textContent='المحدد: '+SEL.size;const a=$('sa');if(a)a.checked=ML.length>0&&ML.every((r,i)=>SEL.has(i));selStat();return}$('bdel').style.display='';$('bdel').textContent='🗑 حذف المحدد ('+SEL.size+')';$('selbar').style.display=SEL.size?'':'none';$('selcnt').textContent='المحدد: '+SEL.size;const vs=R.filter(vis),a=$('sa');if(a)a.checked=vs.length>0&&vs.every(x=>SEL.has(x));selStat()}
 let LAST=null;
 function tg(i,c,el,ev){if(!R[i])return;if(ev&&ev.shiftKey&&LAST!=null&&LAST!=i){const a=Math.min(LAST,i),b=Math.max(LAST,i);for(let k=a;k<=b;k++){const y=R[k];if(vis(y))c?SEL.add(y):SEL.delete(y)}LAST=i;draw();return}LAST=i;const x=R[i];c?SEL.add(x):SEL.delete(x);const tr=el&&el.closest&&el.closest('tr');if(tr)tr.classList.toggle('sl',c);updSel()}
 function tgAll(c){R.filter(vis).forEach(x=>c?SEL.add(x):SEL.delete(x));draw()}
@@ -1171,7 +1174,10 @@ function mv(){if(TAB!='w'||!RW.length){alert('مفيش بيانات في الم�
  if(n&&!confirm('تنبيه: لسه ما ضغطتش "استخراج الزونات" ('+n+' صف من '+RW.length+' من غير استخراج).\nتنقل برضه؟'))return;
  if(!n&&(r||u)&&!confirm('فيه '+r+' للمراجعة و '+u+' غير محدد.\nتنقل برضه وتراجعهم في الشيتات؟'))return;
  const k=RW.length;RT=RT.concat(RW);RW=[];R=RW;SEL.clear();save();draw();$('msg').textContent='اتنقل '+k+' صف للشيتات (إجمالي الشيتات: '+RT.length+')'}
-function copySel(){if(GT(TAB)){const Q=R.filter(x=>SEL.has(x));if(!Q.length)return;const f=v=>String(v==null?'':v).replace(/[\t\r\n]+/g,' '),t=Q.map(x=>NC.map(c=>f(x[c[0]])).join('\t')).join('\n');
+function copySel(){if(TAB=='m'){const Q=ML.filter((r,i)=>SEL.has(i));if(!Q.length)return;const f=v=>String(v==null?'':v).replace(/[\t\r\n]+/g,' '),t=Q.map(r=>r.map(f).join('\t')).join('\n');
+  const ok=()=>{$('msg').textContent='اتنسخ '+Q.length+' صف (المصدر، اسم، عنوان، زون، منتج، هاتف، بديل، مبلغ، راسل، كود، عدد، ملاحظات) - الصق في Excel'};
+  const fb=()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()};navigator.clipboard?navigator.clipboard.writeText(t).then(ok,fb):fb();return}
+ if(GT(TAB)){const Q=R.filter(x=>SEL.has(x));if(!Q.length)return;const f=v=>String(v==null?'':v).replace(/[\t\r\n]+/g,' '),t=Q.map(x=>NC.map(c=>f(x[c[0]])).join('\t')).join('\n');
   const ok=()=>{$('msg').textContent='اتنسخ '+Q.length+' صف (اسم، عنوان، زون، منتج، هاتف، بديل، مبلغ، راسل، كود، ملاحظات) - الصق في Excel'};
   const fb=()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()};navigator.clipboard?navigator.clipboard.writeText(t).then(ok,fb):fb();return}
  const Q=R.filter(x=>SEL.has(x));if(!Q.length)return;const f=v=>String(v==null?'':v).replace(/[\t\r\n]+/g,' '),t=Q.map(x=>[x.n,x.a,x.z,x.p,x.ph,x.ph2,x.m,x.sn,x.c,x.q].map(f).join('\t')).join('\n');
