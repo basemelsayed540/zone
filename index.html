@@ -87,6 +87,7 @@ small{color:var(--mut);opacity:1}
 #sgt{border-collapse:collapse;table-layout:fixed;background:var(--c);width:886px}
 #sgt th,#sgt td{border:1px solid var(--b)!important;padding:0 8px;height:30px;line-height:30px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:right}
 #pv0 tr.xo td{opacity:.35;text-decoration:line-through}#pv0 input.xr,#xa{margin:0 3px;vertical-align:middle}
+#main[data-tab=m] #out td.mcr{background:color-mix(in srgb,#2563eb 18%,transparent)!important}#main[data-tab=m] #out td.mcs{outline:2px solid #2563eb;outline-offset:-2px}#main[data-tab=m] #out td[data-r]{cursor:cell}
 #sgt th:not(.rn):hover{box-shadow:inset 0 -3px 0 var(--tc);filter:brightness(.94)}#sgt th{color:var(--t);position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--tc) 13%,var(--c));font-size:13px;cursor:pointer;user-select:none}
 #sgt .rn{width:46px;text-align:center;background:var(--bg);color:var(--mut);font-size:12px;cursor:pointer;user-select:none;padding:0}
 #sgt td{user-select:none;-webkit-user-select:none}#sgt td.ed{cursor:cell}
@@ -830,7 +831,7 @@ const db0=(m,...a)=>DB.then(d=>new Promise((ok,no)=>{const r=d.transaction('d',m
 const db=(m,...a)=>{const p=db0(m,...a);if(m=='put'&&typeof a[1]=='string'&&isSK(a[1]))p.then(()=>setPush(a[1],a[0]),()=>0);return p};
 const MV={};let RW=[],RT=[],RK=[],RB=[],RG=[],RH=[],RQ=[],R=RW,TAB='w',F='all',SF='',SZ='',SFM=(()=>{try{return localStorage.getItem('zone-sfm')=='z'?'z':'s'}catch(e){return 's'}})(),DAY=today(),PF=[];
 let TQ='';
-const zk=v=>snk(v)||'__e',snk=v=>nrmK(String(v==null?'':v)),tqHit=x=>{if(!x)return false;const t=acNorm(dg(TQ)),d=dg(TQ).replace(/\D/g,'');return[x.n,x.ph,x.ph2].some(v=>{const s=dg(v==null?'':v);return acNorm(s).includes(t)||(d&&s.replace(/\D/g,'').includes(d))})},rowOk=x=>(!SF||snk(x.sn)==SF)&&(!SZ||zk(x.z)==SZ)&&(!TQ||tqHit(x))&&cfOk(x),FLT=()=>!!(SF||SZ||TQ||cfOn()),V=()=>FLT()?R.filter(rowOk):R;
+const SEP='\u0001',inS=(S,k)=>!S||S.split(SEP).includes(k),zk=v=>snk(v)||'__e',snk=v=>nrmK(String(v==null?'':v)),tqHit=x=>{if(!x)return false;const t=acNorm(dg(TQ)),d=dg(TQ).replace(/\D/g,'');return[x.n,x.ph,x.ph2].some(v=>{const s=dg(v==null?'':v);return acNorm(s).includes(t)||(d&&s.replace(/\D/g,'').includes(d))})},rowOk=x=>inS(SF,snk(x.sn))&&inS(SZ,zk(x.z))&&(!TQ||tqHit(x))&&cfOk(x),FLT=()=>!!(SF||SZ||TQ||cfOn()),V=()=>FLT()?R.filter(rowOk):R;
 const CWD=[48,44,150,280,130,180,110,110,70,110,90,70,160,260];const fixCW=v=>Array.isArray(v)?(v.length==14?v:v.length==12?v.slice(0,11).concat([70,160],v.slice(11)):null):null;let CW=CWD.slice();try{const v=fixCW(JSON.parse(localStorage.getItem('cw')||'null'));if(v)CW=v}catch(e){}CW[0]=Math.max(CW[0],48);
 const saveCWi=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}db('put',v,k).catch(()=>0);asched()};
 const saveCW=()=>saveCWi('cw',CW);
@@ -838,7 +839,7 @@ let SEL=new Set();const vis=x=>!((F!='all'&&x.s!=F)||!rowOk(x));
 const $=id=>document.getElementById(id),e=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const save=()=>db0('put',{w:RW,t:RT,k:RK,b:RB,g:RG,h:RH,q:RQ,u:Date.now()},DAY).then(()=>{SY.dirty.add(DAY);saveDirty();kick(1200);bkNote();asched();return days()},()=>alert('المتصفح مانع الحفظ الدائم، البيانات هتفضل لحد ما تقفل الصفحة'));
 async function goDay(d){Object.keys(CFV).forEach(k=>delete CFV[k]);let v=null;if(d&&isDay(d)){let n0;do{n0=MV[d]||0;v=await db('get',d).catch(()=>0)}while((MV[d]||0)!=n0);DAY=d}else DAY=today();if(Array.isArray(v)){RW=v;RT=[];RK=[];RB=[];RG=[];RH=[];RQ=[]}else{RW=(v&&v.w)||[];RT=(v&&v.t)||[];RK=(v&&v.k)||[];RB=(v&&v.b)||[];RG=(v&&v.g)||[];RH=(v&&v.h)||[];RQ=(v&&v.q)||[]}R=TAB=='m'?[]:TAB=='w'?RW:TAB=='t'?RT:TAB=='k'?RK:TAB=='b'?RB:TAB=='g'?RG:TAB=='h'?RH:RQ;F='all';SF='';SEL.clear();gReset();draw();await days();if(SY.started&&d&&isDay(d)){SY.pullDay=DAY;kick(100)}}
-function tab(t){TAB=t;NC=t=='q'?NCQ:NC10;R=t=='m'?[]:t=='w'?RW:t=='t'?RT:t=='k'?RK:t=='b'?RB:t=='g'?RG:t=='h'?RH:RQ;F='all';SF='';SZ='';MS=0;TQ='';if($('tq'))$('tq').value='';SEL.clear();gReset();draw();updSel()}
+function tab(t){TAB=t;NC=t=='q'?NCQ:NC10;R=t=='m'?[]:t=='w'?RW:t=='t'?RT:t=='k'?RK:t=='b'?RB:t=='g'?RG:t=='h'?RH:RQ;F='all';SF='';SZ='';MS=0;TQ='';try{MC=null;MCE=null}catch(e){}if($('tq'))$('tq').value='';SEL.clear();gReset();draw();updSel()}
 const cnt=r=>Array.isArray(r)?r.length:((r.w||[]).length+(r.t||[]).length+(r.k||[]).length+(r.b||[]).length+(r.g||[]).length+(r.h||[]).length+(r.q||[]).length);
 async function refreshApp(){const b=$('rfb');if(b){b.disabled=true;b.textContent='⏳'}
  try{await Promise.race([syncCycle(),new Promise(r=>setTimeout(r,4000))])}catch(e){}
@@ -1009,17 +1010,17 @@ function runG(){load();let f=0,nz=0,na=0,ch=0;gArr().forEach(r=>{if(!r||!r.a||!S
 const SFL=[];let SFQ='';
 function sfDraw(){const o=$('sfl');if(!o)return;if(TAB=='s'||TAB=='a'||TAB=='z'){o.style.display='none';return}o.style.display='';
  const m=new Map();(TAB=='m'?mRows().filter(r=>!MS||r[0]==MSN[MS-1]).map(r=>SFM=='z'?r[3]:r[8]):R.map(x=>x?(SFM=='z'?x.z:x.sn):'')).forEach(sv=>{const nm=String(sv!=null?sv:'').trim();if(SFM=='z'&&!nm){const e0=m.get('__e');if(e0)e0.n++;else m.set('__e',{k:'__e',nm:'(فراغ)',n:1});return}if(!nm||(SFM!='z'&&nm=='لصق'))return;const k=snk(nm);if(!k)return;const e2=m.get(k);if(e2)e2.n++;else m.set(k,{k,nm,n:1})});
- if(SF&&!m.has(SF)&&SFM!='z')SF='';if(SZ&&!m.has(SZ)&&SFM=='z')SZ='';const CUR=SFM=='z'?SZ:SF;
+ if(SF&&SFM!='z')SF=SF.split(SEP).filter(k=>m.has(k)).join(SEP);if(SZ&&SFM=='z')SZ=SZ.split(SEP).filter(k=>m.has(k)).join(SEP);const CUR=SFM=='z'?SZ:SF;
  if(m.has('__e')){const e1=m.get('__e');m.delete('__e');m.set('__e',e1)}const AL=[...m.values()],qn=acNorm(SFQ),L=qn?AL.filter(x=>acNorm(x.nm).includes(qn)):AL;SFL.length=0;L.forEach(x=>SFL.push(x.k));
  if(!$('sfq')){o.innerHTML='<div id="sfmd" style="display:flex;gap:4px;margin:2px 0 6px"><button class="s sfi" id="sfm_s" style="flex:1;justify-content:center" onclick="sfMode(\'s\')">الراسل</button><button class="s sfi" id="sfm_z" style="flex:1;justify-content:center" onclick="sfMode(\'z\')">الزون</button></div><div class="sfh2" id="sfht">الراسلين</div><input id="sfq" type="search" placeholder="🔍 ابحث عن راسل" autocomplete="off" oninput="SFQ=this.value;sfDraw()" style="width:100%;margin:2px 0 4px"><div id="sfls" style="display:flex;flex-direction:column;gap:3px"></div>'}
- if($('sfq').value!==SFQ)$('sfq').value=SFQ;$('sfm_s').classList.toggle('on',SFM!='z');$('sfm_z').classList.toggle('on',SFM=='z');$('sfht').textContent=SFM=='z'?'الزونات':'الراسلين';$('sfq').placeholder=SFM=='z'?'🔍 ابحث عن زون':'🔍 ابحث عن راسل';
+ if($('sfq').value!==SFQ)$('sfq').value=SFQ;$('sfm_s').classList.toggle('on',SFM!='z');$('sfm_z').classList.toggle('on',SFM=='z');$('sfht').textContent=SFM=='z'?'الزونات (اختار أكتر من واحد)':'الراسلين (اختار أكتر من واحد)';$('sfq').placeholder=SFM=='z'?'🔍 ابحث عن زون':'🔍 ابحث عن راسل';
  let sb=$('sfsrc');if(!sb){o.insertAdjacentHTML('afterbegin','<div id="sfsrc"></div>');sb=$('sfsrc')}
- if(TAB=='m'){const rs=mRows().filter(r=>(!SF||snk(r[8])==SF)&&(!SZ||zk(r[3])==SZ));sb.style.display='';sb.innerHTML='<div class="sfh2">المصدر</div><div style="display:flex;flex-direction:column;gap:3px;margin-bottom:8px"><button class="sfi'+(MS?'':' on')+'" onclick="msSet(0)"><span>كل المصادر</span><b>'+rs.length+'</b></button>'+MSN.map((n,i)=>'<button class="s sfi'+(MS==i+1?' on':'')+'" onclick="msSet('+(i+1)+')"><span>'+n+'</span><b>'+rs.filter(r=>r[0]==n).length+'</b></button>').join('')+'</div>'}else sb.style.display='none';
- $('sfls').innerHTML='<button class="sfi'+(CUR?'':' on')+'" onclick="sfSet(-1)"><span>'+(SFM=='z'?'كل الزونات':'كل الراسلين')+'</span><b>'+AL.length+'</b></button>'+L.map((x,i)=>'<button class="s sfi'+(x.k==CUR?' on':'')+'" onclick="sfSet('+i+')" title="'+e(x.nm)+'"><span>'+e(x.nm)+'</span><b>'+x.n+'</b></button>').join('')}
+ if(TAB=='m'){const rs=mRows().filter(r=>inS(SF,snk(r[8]))&&inS(SZ,zk(r[3])));sb.style.display='';sb.innerHTML='<div class="sfh2">المصدر</div><div style="display:flex;flex-direction:column;gap:3px;margin-bottom:8px"><button class="sfi'+(MS?'':' on')+'" onclick="msSet(0)"><span>كل المصادر</span><b>'+rs.length+'</b></button>'+MSN.map((n,i)=>'<button class="s sfi'+(MS==i+1?' on':'')+'" onclick="msSet('+(i+1)+')"><span>'+n+'</span><b>'+rs.filter(r=>r[0]==n).length+'</b></button>').join('')+'</div>'}else sb.style.display='none';
+ $('sfls').innerHTML='<button class="sfi'+(CUR?'':' on')+'" onclick="sfSet(-1)"><span>'+(SFM=='z'?'كل الزونات':'كل الراسلين')+'</span><b>'+AL.length+'</b></button>'+L.map((x,i)=>'<button class="s sfi'+(CUR&&CUR.split(SEP).includes(x.k)?' on':'')+'" onclick="sfSet('+i+')" title="'+e(x.nm)+'"><span>'+e(x.nm)+'</span><b>'+x.n+'</b></button>').join('')}
 function tqSet(v){if(GED)gCommit();TQ=v.trim();SEL.clear();draw()}
 let MS=0;const MSN=['الملف الحالي','الشيتات','الشيخ','بومبو','تصوير'];
 function msSet(i){MS=(MS===i)?0:i;SEL.clear();draw()}
-function sfSet(i){const k=i<0?'':SFL[i];if(k==null)return;if(GED)gCommit();if(SFM=='z')SZ=(SZ===k)?'':k;else SF=(SF===k)?'':k;SEL.clear();draw()}
+function sfSet(i){const k=i<0?'':SFL[i];if(k==null)return;if(GED)gCommit();if(k==='')SFM=='z'?SZ='':SF='';else{const cur=(SFM=='z'?SZ:SF),a=cur?cur.split(SEP):[],j=a.indexOf(k);j>=0?a.splice(j,1):a.push(k);const v=a.join(SEP);SFM=='z'?SZ=v:SF=v}SEL.clear();draw()}
 function sfMode(m){if(SFM==m)return;if(GED)gCommit();SFM=m;SF='';SZ='';SFQ='';try{localStorage.setItem('zone-sfm',m)}catch(e){}SEL.clear();draw()}
 function pick(i,j){const x=R[i];x.z=x.o[j];x.pk=j;x.s='a';x.nt='تعارض (اختيار يدوي)';save();draw()}
 function szNext(i){for(let j=i+1;j<R.length;j++)if(vis(R[j])){const el=$('zi'+j);if(el){el.focus();el.select();el.scrollIntoView({block:'nearest'})}return}}
@@ -1054,12 +1055,35 @@ function zdel(i){const c=kwList();if(!c[i])return;if(!confirm('حذف "'+c[i][0]
 function kdel(i){const c=kwList();c.splice(i,1);kwSave(c);load()}
 async function paste(){await toDay();tab('w');load();$('in').value.split('\n').map(cl).filter(Boolean).forEach(a=>RW.push({n:'',a,z:'',p:'',ph:'',ph2:'',m:'',sn:'لصق',c:'',ar:'',s:'n',nt:'لم يُستخرج',o:null,pk:-1}));$('in').value='';save();draw()}
 // البيانات المجمعة: عرض للقراءة فقط بنفس ترتيب تصدير "البيانات المجمعة": الملف الحالي ثم الشيتات ثم الشيخ ثم بومبو ثم تصوير
-function mRows(){const o=[],F=['n','a','z','p','ph','ph2','m','sn','c','cn','nn'];[[RW,'الملف الحالي',1],[RT,'الشيتات',1],[RK,'الشيخ',1],[RB,'بومبو',0],[RG,'تصوير',0]].forEach(([A,nm,w])=>A.forEach(x=>{if(!x)return;const l=F.map(c=>{const v=c=='cn'&&w?x.q:x[c];return v==null?'':String(v)});if(l.some(v=>v!==''))o.push([nm].concat(l))}));return o}
-let ML=[];
-function drawM(){const A=mRows(),L=A.filter(r=>(!MS||r[0]==MSN[MS-1])&&(!SF||snk(r[8])==SF)&&(!SZ||zk(r[3])==SZ)&&(!TQ||tqHit({n:r[1],ph:r[5],ph2:r[6]}))),NM=MSN,CWM=[36,44,100,150,280,130,180,110,110,70,110,100,60,260];
- $('sum').innerHTML='<span style="font-size:13px;opacity:.85">الإجمالي '+L.length+' — '+NM.map(n=>n+' '+L.filter(r=>r[0]==n).length).join(' · ')+' (عرض للقراءة فقط)</span>';
- $('out').innerHTML='<colgroup>'+CWM.map(w=>'<col style="width:'+w+'px">').join('')+'</colgroup><tr>'+['<input type="checkbox" id="sa" onchange="tgAllM(this.checked)">','#','المصدر','اسم العميل','العنوان','الزون','المنتج','الهاتف','هاتف بديل','المبلغ','الراسل','كود الشحنة','العدد','ملاحظات'].map(h=>'<th>'+h+'</th>').join('')+'</tr>'+L.map((r,i)=>'<tr'+(SEL.has(i)?' class="sl"':'')+'><td><input type="checkbox"'+(SEL.has(i)?' checked':'')+' onclick="tgM('+i+',this.checked,event)"></td><td>'+(i+1)+'</td>'+r.map(v=>'<td title="'+e(v)+'">'+e(v)+'</td>').join('')+'</tr>').join('');
- if($('out').style)$('out').style.width=CWM.reduce((x,y)=>x+y,0)+'px';ML=L;[...SEL].forEach(k=>{if(!(k<L.length))SEL.delete(k)});updSel()}
+function mRows(){const o=[],F=['n','a','z','p','ph','ph2','m','sn','c','cn','nn'];[[RW,'الملف الحالي',1],[RT,'الشيتات',1],[RK,'الشيخ',1],[RB,'بومبو',0],[RG,'تصوير',0]].forEach(([A,nm,w])=>A.forEach(x=>{if(!x)return;const l=F.map(c=>{const v=c=='cn'&&w?x.q:x[c];return v==null?'':String(v)});if(l.some(v=>v!=='')){const rw=[nm].concat(l);rw.o=x;rw.w=w;o.push(rw)}}));return o}
+let ML=[],MC=null,MCE=null;const MCF=['n','a','z','p','ph','ph2','m','sn','c','cn','nn'];
+function mcRng(){if(!MC)return null;return{r1:Math.min(MC.a.r,MC.f.r),r2:Math.max(MC.a.r,MC.f.r),c1:Math.min(MC.a.c,MC.f.c),c2:Math.max(MC.a.c,MC.f.c)}}
+function mcPaint(){const g=mcRng(),multi=MC&&(MC.a.r!=MC.f.r||MC.a.c!=MC.f.c);document.querySelectorAll('#out td[data-r]').forEach(td=>{const r=+td.dataset.r,c=+td.dataset.c;td.classList.toggle('mcs',!!MC&&r==MC.f.r&&c==MC.f.c);td.classList.toggle('mcr',!!(multi&&g&&r>=g.r1&&r<=g.r2&&c>=g.c1&&c<=g.c2))});mcBar()}
+function mcBar(){let b=$('mcb');if(TAB!='m'||!MC){if(b)b.style.display='none';return}if(!b){b=document.createElement('button');b.id='mcb';b.className='s';b.type='button';b.onclick=mcFill;b.style.cssText='margin-inline-start:8px';$('sum').appendChild(b)}if(!b.isConnected)$('sum').appendChild(b);const g=mcRng();b.style.display='';b.textContent=g.r2>g.r1?'⬇ تكرار الخلية لتحت (Ctrl+D)':SEL.size?'⬇ تكرار الخلية للصفوف المحددة':'⬇ تكرار (حدد خلايا تحتها بالسحب)'}
+function mcDown(ev,r,c){if(ev.button)return;if(MCE){if(MCE.r==r&&MCE.c==c)return;mcCommit()}
+ if(ev.shiftKey&&MC){MC.f={r,c};mcPaint();return}
+ MC={a:{r,c},f:{r,c}};mcPaint();if(ev.pointerType=='touch')return;
+ const mv=m=>{if(m.buttons===0){up();return}const el=document.elementFromPoint(m.clientX,m.clientY),td=el&&el.closest&&el.closest('td[data-r]');if(!td)return;const rr=+td.dataset.r,cc=+td.dataset.c;if(rr!=MC.f.r||cc!=MC.f.c){MC.f={r:rr,c:cc};mcPaint()}};
+ const up=()=>{document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up)};
+ document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)}
+function mcSet(row,c,v){const f=MCF[c-3];row.o[f==='cn'&&row.w?'q':f]=v;row[c-2]=v}
+function mcEdit(r,c){const row=ML[r];if(!row||!row.o)return;if(MCE)mcCommit();const td=document.querySelector('#out td[data-r="'+r+'"][data-c="'+c+'"]');if(!td)return;MC={a:{r,c},f:{r,c}};const old=String(row[c-2]==null?'':row[c-2]);td.textContent='';const i=document.createElement('input');i.value=old;i.style.cssText='width:100%;box-sizing:border-box;margin:0;font:inherit';td.appendChild(i);MCE={r,c,old,i};i.focus();i.select();
+ i.onkeydown=ev=>{if(ev.key=='Enter'){ev.preventDefault();mcCommit()}else if(ev.key=='Escape'){ev.preventDefault();MCE=null;drawM()}};i.onblur=()=>{if(MCE&&MCE.i===i)mcCommit()}}
+function mcCommit(){const E=MCE;if(!E)return;MCE=null;const v=E.i.value;if(v!==E.old){const row=ML[E.r];if(row&&row.o){mcSet(row,E.c,v);save()}}drawM()}
+function mcFill(){const g=mcRng();if(!g)return;let cells=[];
+ if(g.r2>g.r1){for(let c=g.c1;c<=g.c2;c++){const v=ML[g.r1][c-2];for(let r=g.r1+1;r<=g.r2;r++)cells.push([r,c,v])}}
+ else if(SEL.size){const v=ML[g.r1][g.c1-2];[...SEL].forEach(r=>{if(r!=g.r1&&ML[r])cells.push([r,g.c1,v])})}
+ else{$('msg').textContent='حدد الخلايا اللي عايز تكرر فيها بالسحب (أول خلية هي المصدر) أو علّم صفوف بالمربعات';return}
+ cells=cells.filter(x=>ML[x[0]]&&ML[x[0]].o&&String(ML[x[0]][x[1]-2]==null?'':ML[x[0]][x[1]-2])!==String(x[2]==null?'':x[2]));
+ if(!cells.length){$('msg').textContent='مفيش خلايا محتاجة تغيير';return}
+ if(cells.length>=10&&!confirm('⚠ هتغيّر '+cells.length+' خلية في بيانات الشحنات الأصلية. تكمل؟'))return;
+ cells.forEach(([r,c,v])=>mcSet(ML[r],c,v));save();drawM();$('msg').textContent='اتكررت القيمة في '+cells.length+' خلية'}
+document.addEventListener('keydown',ev=>{if(TAB!='m'||!MC||MCE)return;const t=ev.target;if(t&&(t.tagName=='INPUT'||t.tagName=='TEXTAREA'||t.tagName=='SELECT'))return;if((ev.ctrlKey||ev.metaKey)&&(ev.key=='d'||ev.key=='D')){ev.preventDefault();mcFill()}else if(ev.key=='Enter'||ev.key=='F2'){ev.preventDefault();mcEdit(MC.f.r,MC.f.c)}});
+document.addEventListener('copy',ev=>{if(TAB!='m'||MCE||!MC||SEL.size)return;const t=ev.target;if(t&&(t.tagName=='INPUT'||t.tagName=='TEXTAREA'))return;const g=mcRng(),o=[];for(let r=g.r1;r<=g.r2;r++){const a=[];for(let c=g.c1;c<=g.c2;c++)a.push(String(ML[r]&&ML[r][c-2]!=null?ML[r][c-2]:'').replace(/[\t\r\n]+/g,' '));o.push(a.join('\t'))}ev.preventDefault();if(ev.clipboardData)ev.clipboardData.setData('text/plain',o.join('\n'))},true);
+function drawM(){const A=mRows(),L=A.filter(r=>(!MS||r[0]==MSN[MS-1])&&inS(SF,snk(r[8]))&&inS(SZ,zk(r[3]))&&(!TQ||tqHit({n:r[1],ph:r[5],ph2:r[6]}))),NM=MSN,CWM=[36,44,100,150,280,130,180,110,110,70,110,100,60,260];
+ $('sum').innerHTML='<span style="font-size:13px;opacity:.85">الإجمالي '+L.length+' — '+NM.map(n=>n+' '+L.filter(r=>r[0]==n).length).join(' · ')+' (دبل كليك على الخلية للتعديل)</span>';
+ $('out').innerHTML='<colgroup>'+CWM.map(w=>'<col style="width:'+w+'px">').join('')+'</colgroup><tr>'+['<input type="checkbox" id="sa" onchange="tgAllM(this.checked)">','#','المصدر','اسم العميل','العنوان','الزون','المنتج','الهاتف','هاتف بديل','المبلغ','الراسل','كود الشحنة','العدد','ملاحظات'].map(h=>'<th>'+h+'</th>').join('')+'</tr>'+L.map((r,i)=>'<tr'+(SEL.has(i)?' class="sl"':'')+'><td><input type="checkbox"'+(SEL.has(i)?' checked':'')+' onclick="tgM('+i+',this.checked,event)"></td><td>'+(i+1)+'</td>'+r.map((v,k)=>'<td'+(k?' data-r="'+i+'" data-c="'+(k+2)+'" onpointerdown="mcDown(event,'+i+','+(k+2)+')" ondblclick="mcEdit('+i+','+(k+2)+')"':'')+' title="'+e(v)+'">'+e(v)+'</td>').join('')+'</tr>').join('');
+ if($('out').style)$('out').style.width=CWM.reduce((x,y)=>x+y,0)+'px';ML=L;[...SEL].forEach(k=>{if(!(k<L.length))SEL.delete(k)});if(MC&&(MC.a.r>=L.length||MC.f.r>=L.length))MC=null;if(MCE)MCE=null;mcPaint();updSel()}
 function tgM(i,c,ev){if(ev&&ev.shiftKey&&LAST!=null&&LAST!=i){const a=Math.min(LAST,i),b=Math.max(LAST,i);for(let k=a;k<=b;k++)c?SEL.add(k):SEL.delete(k);LAST=i;drawM();return}LAST=i;c?SEL.add(i):SEL.delete(i);const tr=ev&&ev.target&&ev.target.closest('tr');if(tr)tr.classList.toggle('sl',c);updSel()}
 function tgAllM(c){ML.forEach((r,i)=>c?SEL.add(i):SEL.delete(i));drawM()}
 function draw(){const BG=GT(TAB);
@@ -1195,7 +1219,7 @@ function copySel(){if(TAB=='m'){const Q=ML.filter((r,i)=>SEL.has(i));if(!Q.lengt
 function mvSel(){if(TAB!='w'||!SEL.size)return;const Q=RW.filter(x=>SEL.has(x)),n=Q.filter(x=>x.s=='n').length,w=Q.filter(x=>x.s=='r'||x.s=='u').length;
  if(n&&!confirm('تنبيه: '+n+' من المحدد لسه من غير استخراج زون.\nتنقل برضه؟'))return;if(!n&&w&&!confirm('فيه '+w+' من المحدد للمراجعة/غير محدد.\nتنقل برضه؟'))return;
  RT=RT.concat(Q);RW=RW.filter(x=>!SEL.has(x));R=RW;SEL.clear();save();draw();$('msg').textContent='اتنقل '+Q.length+' شحنة للشيتات (إجمالي الشيتات: '+RT.length+')'}
-function cp(){const Q=V();if(!Q.length)return;const t=Q.map(x=>x.z).join('\n'),w=Q.filter(x=>x.s=='r'||x.s=='u'||x.s=='n').length;const ok=()=>alert('تم نسخ '+Q.length+' سطر بنفس ترتيب الصفوف'+(SF?' (الراسل: '+SF+' فقط)':'')+'.'+(w?'\nتنبيه: '+w+' صف لسه للمراجعة/غير محدد/لم يُستخرج.':''));
+function cp(){const Q=V();if(!Q.length)return;const t=Q.map(x=>x.z).join('\n'),w=Q.filter(x=>x.s=='r'||x.s=='u'||x.s=='n').length;const ok=()=>alert('تم نسخ '+Q.length+' سطر بنفس ترتيب الصفوف'+(SF?' (الراسل: '+SF.split(SEP).join('، ')+' فقط)':'')+'.'+(w?'\nتنبيه: '+w+' صف لسه للمراجعة/غير محدد/لم يُستخرج.':''));
  const fb=()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()};navigator.clipboard?navigator.clipboard.writeText(t).then(ok,fb):fb()}
 function ex(){if(GT(TAB))return exN();exOpen()}
 function exN(){const A=gArr(),H=NC.map(c=>c[1]);
